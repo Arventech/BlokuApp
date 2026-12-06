@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BlokuApp · by Arven Tech</title>
+<meta name="description" content="BlokuApp: control parental para Android. Bloquea cualquier app y solo se abre con el PIN de papá o mamá, por el tiempo que elijan.">
+<meta name="theme-color" content="#111113">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --graphite: #111113; --carbon: #1F1F23; --steel: #2A2A30; --steel-edge: #0A0A0C;
+    --seam: #34343B; --signal: #EF4444; --signal-deep: #DC2626; --signal-edge: #7F1D1D;
+    --silver: #9CA3AF; --snow: #F5F5F5; --go: #34D399; --amber: #FBBF24;
+    --display: "Space Grotesk", system-ui, sans-serif;
+    --body: "Manrope", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--graphite); color: var(--snow); font: 500 16px/1.5 var(--body); }
+  a { color: inherit; }
+  .tape { height: 10px; background: repeating-linear-gradient(-45deg, var(--signal) 0 14px, var(--carbon) 14px 28px); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 22px 56px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .wordmark { display: flex; align-items: center; gap: 4px; text-decoration: none; }
+  .key { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px;
+         background: linear-gradient(#34343a, var(--steel)); box-shadow: 0 4px 0 var(--steel-edge);
+         font: 700 18px/1 var(--display); color: var(--snow); margin-bottom: 4px; }
+  .key.k { background: linear-gradient(#f26363, var(--signal)); box-shadow: 0 4px 0 var(--signal-edge); }
+  .wordmark .app { font: 500 22px/1 var(--display); color: var(--silver); margin-left: 6px; }
+  .by { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--silver); }
+  .by::before { content: ""; width: 6px; height: 6px; background: var(--signal); border-radius: 1px; }
+  .by b { color: var(--snow); font-weight: 800; }
+
+  .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; margin-top: 56px; }
+  .eyebrow { font: 700 12px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--signal); }
+  h1 { font: 700 clamp(36px, 6vw, 56px)/1.05 var(--display); letter-spacing: -.03em; margin: 14px 0 16px; }
+  .lead { color: var(--silver); font-size: 18px; max-width: 34ch; margin: 0 0 30px; }
+
+  .download { display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+              background: linear-gradient(#e43b3b, var(--signal-deep)); color: #fff;
+              font: 800 18px/1 var(--body); padding: 20px 30px; border-radius: 16px;
+              box-shadow: 0 7px 0 var(--signal-edge); transition: transform .08s, box-shadow .08s; }
+  .download:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--signal-edge); }
+  .download:focus-visible { outline: 3px solid var(--snow); outline-offset: 6px; }
+  .download svg { width: 22px; height: 22px; }
+  .meta { margin-top: 18px; font-size: 14px; color: var(--silver); }
+
+  .qr { justify-self: center; text-align: center; }
+  .qr .frame { background: var(--snow); padding: 16px; border-radius: 18px; box-shadow: 0 8px 0 #bdbdbd; display: inline-block; }
+  .qr img { display: block; width: 220px; height: 220px; image-rendering: pixelated; }
+  .qr p { color: var(--silver); font-size: 14px; margin: 18px 0 0; }
+
+  section { margin-top: 72px; }
+  h2 { font: 700 26px/1.15 var(--display); letter-spacing: -.02em; margin: 10px 0 22px; }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+  .steps li { display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start;
+              padding: 16px 0; border-bottom: 1px solid var(--seam); }
+  .num { display: grid; place-items: center; width: 50px; height: 46px; border-radius: 10px;
+         background: var(--steel); box-shadow: 0 4px 0 var(--steel-edge);
+         font: 700 17px/1 var(--display); color: var(--signal); }
+  .steps strong { display: block; font-weight: 700; font-size: 17px; }
+  .steps span { color: var(--silver); font-size: 15px; }
+  .note { margin-top: 18px; padding: 14px 16px; border-left: 3px solid var(--amber); background: var(--carbon);
+          border-radius: 0 10px 10px 0; color: var(--snow); font-size: 15px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .features h3 { font: 700 18px/1.2 var(--display); margin: 0 0 6px; }
+  .features p { color: var(--silver); margin: 0; font-size: 15px; }
+  .features .dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: 1px; }
+
+  .verify { font-size: 13px; color: var(--silver); }
+  .verify code { display: block; word-break: break-all; color: var(--snow); background: var(--carbon);
+                 padding: 10px 12px; border-radius: 8px; margin: 6px 0 14px; font-size: 12px; }
+
+  footer { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--seam);
+           display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--silver); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; margin-top: 36px; gap: 0; }
+    .qr { display: none; }            /* en el teléfono no hace falta escanear */
+    .download { width: 100%; justify-content: center; }
+    .features { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .download { transition: none; } }
+</style>
+</head>
+<body>
+<div class="tape" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <a class="wordmark" href="./" aria-label="BlokuApp">
+      <span class="key">B</span><span class="key">L</span><span class="key">O</span><span class="key k">K</span><span class="key">U</span><span class="app">app</span>
+    </a>
+    <div class="by">by <b>Arven Tech</b></div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Control parental para Android</div>
+        <h1>Tú decides cuándo se usa cada app.</h1>
+        <p class="lead">Bloquea cualquier app. Para abrirla, papá o mamá escriben su PIN y eligen cuánto tiempo.</p>
+        <a class="download" href="https://github.com/Arventech/BlokuApp/releases/latest/download/BlokuApp.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+          Descargar BlokuApp
+        </a>
+        <div class="meta">Versión 1.0 · 1.3 MB · Android 8 o superior · Celular y tablet</div>
+      </div>
+      <div class="qr">
+        <div class="frame"><img src="qr.png" alt="Código QR para abrir esta página en el teléfono" width="220" height="220"></div>
+        <p>Escanéalo con la cámara del teléfono<br>de tu hijo para instalarla.</p>
+      </div>
+    </div>
+
+    <section aria-labelledby="instalar">
+      <div class="eyebrow">Instalación</div>
+      <h2 id="instalar">Cuatro pasos, en el teléfono de tu hijo</h2>
+      <ol class="steps">
+        <li><div class="num">01</div><div><strong>Descarga BlokuApp</strong><span>Toca «Descargar BlokuApp». Si Chrome pregunta si quieres conservar el archivo, toca «Descargar de todas formas».</span></div></li>
+        <li><div class="num">02</div><div><strong>Permite instalarla</strong><span>Abre el archivo descargado. Android pedirá permitir «instalar apps desconocidas» para Chrome: actívalo y vuelve atrás.</span></div></li>
+        <li><div class="num">03</div><div><strong>Instala</strong><span>Toca «Instalar». Si Play Protect avisa que no reconoce la app, toca «Más detalles» → «Instalar de todas formas» (es normal en apps que no vienen de Play Store).</span></div></li>
+        <li><div class="num">04</div><div><strong>Configura en 2 minutos</strong><span>Crea tu PIN, activa «Protección de BlokuApp» en Accesibilidad y activa el administrador del dispositivo para que no se pueda desinstalar sin tu PIN.</span></div></li>
+      </ol>
+      <div class="note">Hazlo tú, no tu hijo: el PIN solo debes saberlo tú. Al terminar, desactiva la «Depuración USB» si estaba activada.</div>
+    </section>
+
+    <section aria-labelledby="que-hace">
+      <div class="eyebrow">Qué hace</div>
+      <h2 id="que-hace">Pensada para chicos que ya saben quitar otras apps</h2>
+      <div class="features">
+        <div><h3><span class="dot" style="background:var(--signal)"></span>Bloquea lo que elijas</h3><p>Juegos, redes, navegador o cualquier app instalada. Al abrirla aparece la pantalla de PIN.</p></div>
+        <div><h3><span class="dot" style="background:var(--go)"></span>Tiempo a tu medida</h3><p>De 15 minutos a todo el día. Avisa cuando quedan 5 minutos y vuelve a bloquear sola.</p></div>
+        <div><h3><span class="dot" style="background:var(--amber)"></span>Difícil de quitar</h3><p>Ajustes pide tu PIN y Android no deja desinstalarla. Si alguien quita la protección, te avisa con fecha y hora.</p></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="privacidad">
+      <div class="eyebrow">Privacidad</div>
+      <h2 id="privacidad">No sale nada del teléfono</h2>
+      <p class="lead" style="max-width:60ch">BlokuApp no tiene cuentas, no usa internet y no lee lo que tu hijo escribe ni lo que ve. Solo detecta qué app se abre para mostrar la pantalla de PIN.</p>
+      <div class="verify">
+        Huella SHA-256 del APK v1.0:
+        <code>174bcb2f607909969f91e49f06f3a07afc080f5e4f511921dfa93b18344d9dca</code>
+        Certificado de firma (Arven Tech), SHA-256:
+        <code>92f29544fd770bc33f28c021de7609790f5b78b540edfdffcdb5550d2fc9109b</code>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>BlokuApp 1.0</span>
+    <span>by <b style="color:var(--snow)">Arven Tech</b></span>
+  </footer>
+</div>
+</body>
+</html>
