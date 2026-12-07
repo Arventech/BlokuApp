@@ -48,6 +48,11 @@
   .download:active { transform: translateY(6px); box-shadow: 0 1px 0 var(--signal-edge); }
   .download:focus-visible { outline: 3px solid var(--snow); outline-offset: 6px; }
   .download svg { width: 22px; height: 22px; }
+  .download.steel { background: linear-gradient(#34343b, var(--steel)); box-shadow: 0 7px 0 var(--steel-edge); font-size: 17px; padding: 18px 26px; }
+  .download.steel:active { box-shadow: 0 1px 0 var(--steel-edge); }
+  .privacy-list { margin: 18px 0 22px; padding-left: 20px; color: var(--silver); max-width: 62ch; }
+  .privacy-list li { margin: 6px 0; }
+  .privacy-list strong { color: var(--snow); font-weight: 700; }
   .meta { margin-top: 18px; font-size: 14px; color: var(--silver); }
 
   .qr { justify-self: center; text-align: center; }
@@ -109,7 +114,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
           Descargar BlokuApp
         </a>
-        <div class="meta">Versión 1.0 · 1.3 MB · Android 8 o superior · Celular y tablet</div>
+        <div class="meta">Versión 1.1 · 2.8 MB · Android 8 o superior · Celular y tablet</div>
       </div>
       <div class="qr">
         <div class="frame"><img src="qr.png" alt="Código QR para abrir esta página en el teléfono" width="220" height="220"></div>
@@ -129,6 +134,29 @@
       <div class="note">Hazlo tú, no tu hijo: el PIN solo debes saberlo tú. Al terminar, desactiva la «Depuración USB» si estaba activada.</div>
     </section>
 
+    <section aria-labelledby="padres">
+      <div class="eyebrow">Nuevo · BlokuApp Padres</div>
+      <h2 id="padres">Da permiso desde tu celular, aunque no estés en casa</h2>
+      <p class="lead" style="max-width:60ch">Instala BlokuApp Padres en tu teléfono y vincúlalo con el de tu hijo. Es opcional: BlokuApp funciona igual sin vincular.</p>
+      <ol class="steps">
+        <li><div class="num">01</div><div><strong>Crea tu cuenta</strong><span>En tu celular, abre BlokuApp Padres y entra con tu correo. Con la misma cuenta administras a todos tus hijos.</span></div></li>
+        <li><div class="num">02</div><div><strong>Agrega a tu hijo</strong><span>Toca «Agregar hijo»: aparece un código de 6 caracteres que vence en 15 minutos.</span></div></li>
+        <li><div class="num">03</div><div><strong>Vincula su celular</strong><span>En el celular de tu hijo: BlokuApp → tu PIN → «Celular de papá o mamá» → «Vincular» y escribe el código.</span></div></li>
+      </ol>
+      <div class="features" style="margin-top:28px">
+        <div><h3><span class="dot" style="background:var(--amber)"></span>Te pide permiso</h3><p>Tu hijo toca «Pedir permiso a papá o mamá» y te llega un aviso. Respondes con «No» o eliges cuánto tiempo.</p></div>
+        <div><h3><span class="dot" style="background:var(--go)"></span>Tiempo a distancia</h3><p>Da o recoge tiempo y ve cuánto le queda a cada app, en vivo.</p></div>
+        <div><h3><span class="dot" style="background:var(--signal)"></span>Elige qué bloquear</h3><p>Ves las apps instaladas en su celular y bloqueas o liberas cualquiera desde el tuyo.</p></div>
+      </div>
+      <p style="margin-top:28px">
+        <a class="download steel" href="https://github.com/Arventech/BlokuApp/releases/latest/download/BlokuApp-Padres.apk" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
+          Descargar BlokuApp Padres
+        </a>
+      </p>
+      <div class="meta">Para tu celular · Versión 1.0 · 2.8 MB · Android 8 o superior</div>
+    </section>
+
     <section aria-labelledby="que-hace">
       <div class="eyebrow">Qué hace</div>
       <h2 id="que-hace">Pensada para chicos que ya saben quitar otras apps</h2>
@@ -141,19 +169,27 @@
 
     <section aria-labelledby="privacidad">
       <div class="eyebrow">Privacidad</div>
-      <h2 id="privacidad">No sale nada del teléfono</h2>
-      <p class="lead" style="max-width:60ch">BlokuApp no tiene cuentas, no usa internet y no lee lo que tu hijo escribe ni lo que ve. Solo detecta qué app se abre para mostrar la pantalla de PIN.</p>
+      <h2 id="privacidad">Tú decides si algo sale del teléfono</h2>
+      <p class="lead" style="max-width:60ch">BlokuApp no lee lo que tu hijo escribe ni lo que ve. Solo detecta qué app se abre para mostrar la pantalla de PIN.</p>
+      <ul class="privacy-list">
+        <li><strong>Sin vincular:</strong> sin cuentas y sin internet. Nada sale del teléfono.</li>
+        <li><strong>Vinculada con BlokuApp Padres:</strong> se sincroniza con tu cuenta (Google Firebase) solo lo necesario para administrarla a distancia: el nombre que le pongas, el modelo del celular, la lista de apps instaladas (nombre e ícono), las apps bloqueadas, los tiempos y las solicitudes de permiso.</li>
+        <li><strong>Nunca se envía</strong> lo que se escribe, el contenido de la pantalla, fotos, mensajes ni la ubicación.</li>
+        <li>Al desvincular desde cualquiera de los dos celulares, se borran esos datos de tu cuenta.</li>
+      </ul>
       <div class="verify">
-        Huella SHA-256 del APK v1.0:
-        <code>174bcb2f607909969f91e49f06f3a07afc080f5e4f511921dfa93b18344d9dca</code>
-        Certificado de firma (Arven Tech), SHA-256:
+        Huella SHA-256 del APK de BlokuApp v1.1:
+        <code>5f5cdefb10d3c18cbd5cf87e7165b4e4a25574669b4bb55334a1048dad831333</code>
+        Huella SHA-256 del APK de BlokuApp Padres v1.0:
+        <code>2c62fc726ce5f5cb1caf72880c5c4343288a4bdb2c18364daba40d5f4b28df33</code>
+        Certificado de firma de ambas (Arven Tech), SHA-256:
         <code>92f29544fd770bc33f28c021de7609790f5b78b540edfdffcdb5550d2fc9109b</code>
       </div>
     </section>
   </main>
 
   <footer>
-    <span>BlokuApp 1.0</span>
+    <span>BlokuApp 1.1 · BlokuApp Padres 1.0</span>
     <span>by <b style="color:var(--snow)">Arven Tech</b></span>
   </footer>
 </div>
