@@ -1,0 +1,12 @@
+{
+  "blokuapp": {
+    "versionCode": 6,
+    "versionName": "1.4",
+    "apk": "https://github.com/Arventech/BlokuApp/releases/latest/download/BlokuApp.apk"
+  },
+  "padres": {
+    "versionCode": 3,
+    "versionName": "1.2",
+    "apk": "https://github.com/Arventech/BlokuApp/releases/latest/download/BlokuApp-Padres.apk"
+  }
+}
